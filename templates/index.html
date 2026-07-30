@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Recommendation System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="overlay">
+
+        <div class="container">
+
+            <h1>🎬 Movie Recommendation System</h1>
+
+            <p>Find similar movies using AI Recommendation System</p>
+            <div class="popular">
+
+    <h3>🔥 Popular Movies</h3>
+
+    <div class="popular-list">
+
+        <button type="button" onclick="fillMovie('Avatar')">Avatar</button>
+
+        <button type="button" onclick="fillMovie('Titanic')">Titanic</button>
+
+        <button type="button" onclick="fillMovie('Interstellar')">Interstellar</button>
+
+        <button type="button" onclick="fillMovie('Inception')">Inception</button>
+
+        <button type="button" onclick="fillMovie('Iron Man')">Iron Man</button>
+
+        <button type="button" onclick="fillMovie('The Dark Knight')">The Dark Knight</button>
+
+    </div>
+
+</div>
+
+            <form method="POST">
+
+                 <div class="search-box">
+
+        <input
+        type="text"
+        id="movieInput"
+        name="movie"
+        placeholder="Enter Movie Name..."
+        autocomplete="off"
+        required>
+
+        <ul id="suggestions"></ul>
+
+    </div>
+               
+
+                <button type="submit">
+                    Recommend
+                </button>
+                <button type="button" onclick="randomMovie()">
+
+🎲 Surprise Me
+
+</button>
+
+            </form>
+
+            <div id="history">
+
+    <h3>🕒 Recent Searches</h3>
+
+    <ul id="historyList"></ul>
+
+</div>
+<div id="history">
+
+    <h3>🕒 Recent Searches</h3>
+
+    <ul id="historyList"></ul>
+
+</div>
+
+<h2>❤️ Favorite Movies</h2>
+
+<ul id="favoriteList"></ul>
+
+{% if error %}
+
+<div class="error">
+
+    {{ error }}
+
+</div>
+
+{% endif %}
+
+            {% if error %}
+
+            <div class="error">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+            <div id="loader">
+
+Searching...
+
+</div>
+
+            {% if recommendations %}
+
+            <h2>Recommended Movies</h2>
+
+            <div class="movie-container">
+
+                {% for movie in recommendations %}
+
+                <div class="movie-card">
+
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+
+                    <div class="movie-info">
+
+                        <h3>{{ movie.title }}</h3>
+
+                        <p><strong>⭐ Rating:</strong> {{ movie.rating }}</p>
+
+                        <p><strong>📅 Year:</strong> {{ movie.year }}</p>
+
+                        <p><strong>🎭 Genre:</strong> {{ movie.genre }}</p>
+
+                        <p><strong>🎬 Director:</strong> {{ movie.director }}</p>
+
+                        <p><strong>👨‍🎤 Actors:</strong> {{ movie.actors }}</p>
+
+                        <p><strong>📝 Plot:</strong></p>
+
+                        <p>{{ movie.plot }}</p>
+                        <a href="{{ movie.trailer }}" target="_blank" class="trailer-btn">
+    ▶ Watch Trailer
+    <button
+    class="favorite-btn"
+    onclick="saveFavorite('{{ movie.title }}')">
+
+❤️ Add to Favorites
+
+</button>
+</a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
