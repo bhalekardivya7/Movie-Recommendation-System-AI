@@ -94,27 +94,25 @@ document.getElementById("loader").style.display="block";
 
 function saveFavorite(movie){
 
-    let favorites =
-    JSON.parse(localStorage.getItem("favorites")) || [];
+fetch("/favorite",{
 
-    if(!favorites.includes(movie)){
+method:"POST",
 
-        favorites.push(movie);
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
 
-        localStorage.setItem(
-            "favorites",
-            JSON.stringify(favorites)
-        );
+body:"movie="+encodeURIComponent(movie)
 
-        alert(movie + " added to Favorites ❤️");
+})
 
-    }
+.then(res=>res.text())
 
-    else{
+.then(data=>{
 
-        alert(movie + " is already in Favorites.");
+alert(data);
 
-    }
+});
 
 }
 function loadFavorites(){

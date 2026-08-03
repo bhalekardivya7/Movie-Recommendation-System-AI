@@ -1,0 +1,7 @@
+Flask
+requests
+pymongo
+dnspython
+pandas
+numpy
+scikit-learn

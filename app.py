@@ -2,8 +2,16 @@ from flask import Flask, render_template, request
 import pickle
 import requests
 from config import API_KEY
+from pymongo import MongoClient
 
 app = Flask(__name__)
+
+
+client = MongoClient("mongodb://localhost:27017/")
+db = client["movie_db"]
+
+favorites = db["favorites"]
+print("MongoDB Connected Successfully")
 
 # Load recommendation model
 movies = pickle.load(open("models/movies.pkl", "rb"))
@@ -86,7 +94,17 @@ def suggest():
 
     return {"suggestions": suggestions}
 
+@app.route("/favorite", methods=["POST"])
+def favorite():
+    movie = request.form["movie"]
 
+    result = favorites.insert_one({
+        "movie": movie
+    })
+
+    print(result.inserted_id)
+
+    return "Movie Added to Favorites ❤️"
 @app.route("/", methods=["GET", "POST"])
 def home():
 
